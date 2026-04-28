@@ -15,10 +15,10 @@ from __future__ import annotations
 import json
 import shutil
 from pathlib import Path
+from types import SimpleNamespace
 
 import torch
 from safetensors import safe_open
-from transformers import AutoConfig
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "artifacts" / "01_hf"
@@ -42,7 +42,17 @@ def copy(name: str, *, optional: bool = False) -> None:
     shutil.copy2(src, DST / name)
 
 
-def export_label_tables(config: AutoConfig) -> None:
+def load_config() -> SimpleNamespace:
+    """Load config.json directly. The upstream `openai_privacy_filter` model_type
+    is not registered in stock transformers, so AutoConfig cannot resolve it.
+    The script only reads simple scalar/dict attributes, so a SimpleNamespace works."""
+    raw = json.loads((SRC / "config.json").read_text())
+    if "num_labels" not in raw and "id2label" in raw:
+        raw["num_labels"] = len(raw["id2label"])
+    return SimpleNamespace(**raw)
+
+
+def export_label_tables(config: SimpleNamespace) -> None:
     id2label = {int(k): v for k, v in config.id2label.items()}
     label2id = {v: int(k) for k, v in id2label.items()}
     (DST / "id2label.json").write_text(
@@ -52,7 +62,7 @@ def export_label_tables(config: AutoConfig) -> None:
     print(f"Wrote {len(id2label)} labels.")
 
 
-def export_model_config(config: AutoConfig) -> None:
+def export_model_config(config: SimpleNamespace) -> None:
     payload = {
         "hiddenSize": int(getattr(config, "hidden_size", 640)),
         "numLayers": int(getattr(config, "num_hidden_layers", 8)),
@@ -84,7 +94,7 @@ def export_transitions() -> None:
 
 def main() -> None:
     DST.mkdir(parents=True, exist_ok=True)
-    config = AutoConfig.from_pretrained(SRC)
+    config = load_config()
     export_label_tables(config)
     export_model_config(config)
     for name in (

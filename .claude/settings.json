@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(swift build*)",
+      "Bash(swift test*)",
+      "Bash(swift run*)",
+      "Bash(swift package*)",
+      "Bash(git status)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(git branch*)",
+      "Bash(ls*)",
+      "Bash(find Sources*)",
+      "Bash(find Tests*)",
+      "Bash(find scripts*)",
+      "Bash(find examples*)"
+    ]
+  }
+}

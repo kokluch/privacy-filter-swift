@@ -1,0 +1,33 @@
+{
+  "_doc": "Hand-labeled fixtures for golden_set tests. Each entry is a realistic SMS body and the set of person names that should be extracted (deduped, original casing). Add ~50 entries before flipping the feature flag.",
+  "messages": [
+    {
+      "text": "Hi Alice, your package arrives tomorrow.",
+      "names": ["Alice"]
+    },
+    {
+      "text": "Bonjour Jean Dupont, votre RDV est confirmé.",
+      "names": ["Jean Dupont"]
+    },
+    {
+      "text": "STOP au 36180 pour ne plus recevoir nos offres",
+      "names": []
+    },
+    {
+      "text": "Apple ID security alert: contact us at help@example.com",
+      "names": []
+    },
+    {
+      "text": "José, ton colis Chronopost #12345 est en cours de livraison.",
+      "names": ["José"]
+    },
+    {
+      "text": "Reminder from Dr. Marie Curie at 15h00 demain.",
+      "names": ["Marie Curie"]
+    },
+    {
+      "text": "Hello Alice and Bob, your shared folder is ready.",
+      "names": ["Alice", "Bob"]
+    }
+  ]
+}

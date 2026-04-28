@@ -1,0 +1,8 @@
+.build/
+.swiftpm/
+Package.resolved
+artifacts/
+scripts/.venv/
+scripts/__pycache__/
+*.pyc
+.DS_Store
